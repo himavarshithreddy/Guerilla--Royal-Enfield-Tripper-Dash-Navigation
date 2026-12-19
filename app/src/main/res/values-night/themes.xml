@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matte Carbon dark window background matches Compose canvas on cold start. -->
+    <style name="Theme.REau" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0D0D0C</item>
+        <item name="android:statusBarColor">#0D0D0C</item>
+        <item name="android:navigationBarColor">#0D0D0C</item>
+    </style>
+</resources>

@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="g_tab_ride">Maps</string>
+    <string name="g_tab_journal">Journal</string>
+    <string name="g_tab_setup">Setup</string>
+
+    <!-- Brand & Ride Header -->
+    <string name="g_brand">Guerilla</string>
+    <string name="g_headline_ready">Ready to navigate</string>
+    <string name="g_headline_checks">Ready to navigate</string>
+    <string name="g_headline_wifi_off">Turn on Wi-Fi</string>
+    <string name="g_headline_searching">Connecting dash</string>
+    <string name="g_headline_connecting">Starting maps</string>
+    <string name="g_headline_live">Navigation live</string>
+    <string name="g_headline_stopping">Stopping maps</string>
+    <string name="g_headline_lost">Reconnecting maps</string>
+    <string name="g_headline_issue">Check connection</string>
+
+    <!-- Round Dial Faces -->
+    <string name="g_dial_ready">Navigate</string>
+    <string name="g_dial_ready_sub">Tap dial for Android Auto &amp; fit</string>
+    <string name="g_dial_checks_one">Navigate</string>
+    <string name="g_dial_checks_many">Navigate</string>
+    <string name="g_dial_checks_sub">Tap dial for Android Auto &amp; fit · %1$d tip(s)</string>
+    <string name="g_dial_wifi_off">Wi-Fi off</string>
+    <string name="g_dial_wifi_off_sub">Tap to switch Wi-Fi on</string>
+    <string name="g_dial_searching">Linking dash</string>
+    <string name="g_dial_searching_sub">Turn on your bike’s ignition</string>
+    <string name="g_dial_join_ask">Approve</string>
+    <string name="g_dial_join_ask_sub">Tap Join in Android’s prompt</string>
+    <string name="g_dial_starting">Starting maps</string>
+    <string name="g_dial_starting_sub">Opening Android Auto</string>
+    <string name="g_dial_live_sub">Live · tap dial for Android Auto &amp; fit</string>
+    <string name="g_dial_lost">Reconnecting</string>
+    <string name="g_dial_lost_sub">Holding maps automatically</string>
+    <string name="g_dial_taken">In use</string>
+    <string name="g_dial_taken_sub">Another phone holds the dash</string>
+    <string name="g_dial_aa_server">AA paused</string>
+    <string name="g_dial_aa_server_sub">Start the head unit server</string>
+    <string name="g_dial_no_video">No picture</string>
+    <string name="g_dial_no_video_sub">Waiting for map frames</string>
+    <string name="g_dial_stale">Paused</string>
+    <string name="g_dial_stale_sub">Map hasn’t refreshed yet</string>
+
+    <!-- Open 3-column strip (idle) -->
+    <string name="g_strip_wifi">Wi-Fi</string>
+    <string name="g_strip_aa">Android Auto</string>
+    <string name="g_strip_battery">Battery</string>
+    <string name="g_status_on">On</string>
+    <string name="g_status_off">Off</string>
+    <string name="g_status_ready">Ready</string>
+    <string name="g_status_check">Check</string>
+    <string name="g_status_open">Protected</string>
+    <string name="g_status_limited">Optimize</string>
+    <string name="g_status_missing">Missing</string>
+
+    <!-- Open 3-column strip (active) -->
+    <string name="g_strip_time">Time</string>
+    <string name="g_strip_distance">Distance</string>
+    <string name="g_strip_range">Fuel range</string>
+    <string name="g_dash_empty">—</string>
+    <string name="g_live_speed">%1$s km/h</string>
+    <string name="g_live_avg">avg %1$s km/h</string>
+
+    <!-- Readiness row & sheet -->
+    <string name="g_review_one">1 check needs attention</string>
+    <string name="g_review_many">%1$d checks need attention</string>
+    <string name="g_review_first_more">%1$s (+%2$d more)</string>
+    <string name="g_review_action">Review</string>
+    <string name="g_sheet_readiness_title">Before you ride</string>
+    <string name="g_sheet_readiness_sub">These settings prevent your phone from dropping navigation mid-ride.</string>
+    <string name="g_fix">Fix</string>
+    <string name="g_check_aa_missing">Android Auto isn’t installed</string>
+    <string name="g_check_aa_missing_sub">Install or enable Android Auto so maps can project to your dash.</string>
+    <string name="g_check_wifi_unpaired">Save your bike’s Wi-Fi</string>
+    <string name="g_check_wifi_unpaired_sub">Add your Tripper Dash network so Guerilla joins it automatically.</string>
+    <string name="g_check_perms">%1$d permission(s) needed</string>
+    <string name="g_check_perms_sub">Needed to keep the dash link alive and detect your bike’s Wi-Fi.</string>
+    <string name="g_check_battery_opt">Turn off battery optimization</string>
+    <string name="g_check_battery_opt_sub">Android may pause Guerilla when your phone screen turns off.</string>
+    <string name="g_check_battery_saver">Battery saver is active</string>
+    <string name="g_check_battery_saver_sub">You can keep Battery saver ON — exempt Guerilla from battery optimization (and set Unrestricted in app settings) so maps stay alive. Tap Keep ON to hide this tip.</string>
+    <string name="g_keep_saver_action">Keep ON</string>
+    <string name="g_check_wifi_off">Phone Wi-Fi is off</string>
+    <string name="g_check_wifi_off_sub">Switch Wi-Fi on so your phone can reach the dash.</string>
+    <string name="g_check_location_off">Location is switched off</string>
+    <string name="g_check_location_off_sub">Android hides nearby Wi-Fi networks when Location is turned off.</string>
+    <string name="g_check_vpn">VPN may block the dash</string>
+    <string name="g_check_vpn_sub">Exclude Guerilla from your VPN (split tunneling) and reconnect it.</string>
+    <string name="g_check_alerts_muted">Dash alerts are silenced</string>
+    <string name="g_check_alerts_muted_sub">Turn on sound for Dash alerts so you hear disconnects.</string>
+    <string name="g_check_alerts_blocked">Notifications are blocked</string>
+    <string name="g_check_alerts_blocked_sub">Allow notifications so you see live ride status and alerts.</string>
+    <string name="g_check_aa_server">Start Android Auto’s server</string>
+    <string name="g_check_aa_server_sub">Open Android Auto developer settings and start the head unit server.</string>
+    <string name="g_check_aa_repair">Restart Android Auto’s server</string>
+    <string name="g_check_aa_repair_sub">Stop and start the head unit server once to clear a stuck session.</string>
+    <string name="g_check_aa_wait">Closing previous session</string>
+    <string name="g_check_aa_wait_sub">Android Auto is finishing the last ride. Wait a few seconds.</string>
+    <string name="g_check_aa_unresponsive">Android Auto isn’t answering</string>
+    <string name="g_check_aa_unresponsive_sub">Restart the head unit server inside Android Auto settings.</string>
+    <string name="g_check_aa_not_calling">Android Auto didn’t connect</string>
+    <string name="g_check_aa_not_calling_sub">Open Android Auto settings and verify developer mode is enabled.</string>
+    <string name="g_check_dash_name">Confirm bike Wi-Fi name</string>
+    <string name="g_check_dash_name_sub">Save the full network name from your Tripper Dash pairing screen.</string>
+    <string name="g_check_dash_taken">Dash is connected elsewhere</string>
+    <string name="g_check_dash_taken_sub">Disconnect the other phone or restart the ignition.</string>
+    <string name="g_check_no_video">No map video arriving</string>
+    <string name="g_check_no_video_sub">Keep Android Auto open or restart the head unit server.</string>
+    <string name="g_check_system_closed">Phone closed Guerilla earlier</string>
+    <string name="g_check_system_closed_sub">Check battery optimization so Android keeps navigation running.</string>
+
+    <!-- Primary Ride Actions -->
+    <string name="g_btn_start_ride">Start navigation</string>
+    <string name="g_btn_start_anyway">Start navigation</string>
+    <string name="g_btn_turn_on_wifi">Turn on Wi-Fi</string>
+    <string name="g_btn_pair_bike">Pair bike Wi-Fi</string>
+    <string name="g_btn_open_aa">Set up Android Auto</string>
+    <string name="g_btn_cancel">Cancel</string>
+    <string name="g_btn_stop_ride">Stop navigation</string>
+    <string name="g_btn_lock">Lock</string>
+    <string name="g_btn_fit_link">Fit</string>
+    <string name="g_pipe_wifi">Wi-Fi</string>
+    <string name="g_pipe_dash">Dash</string>
+    <string name="g_pipe_maps">Maps</string>
+    <string name="g_pipe_waiting">Waiting</string>
+    <string name="g_pipe_linking">Linking</string>
+    <string name="g_pipe_live">Live</string>
+    <string name="g_pipe_pair">Pair</string>
+    <string name="g_pipe_idle">Idle</string>
+    <string name="g_stop_confirm_title">Stop navigation?</string>
+    <string name="g_stop_confirm_body">Maps will disconnect from your dash and this ride will be saved in Journal.</string>
+    <string name="g_stop_confirm_yes">Stop navigation</string>
+    <string name="g_stop_confirm_no">Keep navigating</string>
+
+    <!-- Journal Screen -->
+    <string name="g_journal_title">Journal</string>
+    <string name="g_journal_clear">Clear</string>
+    <string name="g_journal_unit_km">km</string>
+    <string name="g_journal_hero_distance">Total distance</string>
+    <string name="g_journal_highlight_range">Fuel range left</string>
+    <string name="g_journal_highlight_avg">Avg speed</string>
+    <string name="g_journal_highlight_max">Top speed</string>
+    <string name="g_journal_mileage_note">Live fuel economy (km/L) is not sent by the Tripper Dash protocol — only fuel range left, ABS, and low-fuel alert are available.</string>
+    <string name="g_journal_summary_empty">No rides logged yet</string>
+    <string name="g_journal_summary_one">1 ride · %1$s</string>
+    <string name="g_journal_summary_many">%1$d rides · %2$s total</string>
+    <string name="g_bike_snapshot_title">Last from your bike</string>
+    <string name="g_bike_range">Fuel range</string>
+    <string name="g_bike_abs">ABS mode</string>
+    <string name="g_bike_low_fuel">Fuel alert</string>
+    <string name="g_bike_fuel_low">Low</string>
+    <string name="g_bike_fuel_ok">Normal</string>
+    <string name="g_bike_no_data">Connect to your Tripper Dash once to read live range and ABS status.</string>
+    <string name="g_bike_pair_link">Set up bike Wi-Fi</string>
+    <string name="g_bike_fw">Firmware: %1$s</string>
+    <string name="g_rides_heading">Recent rides</string>
+    <string name="g_rides_empty_title">Your roadbook is empty</string>
+    <string name="g_rides_empty_body">Every time your dash connects, Guerilla records distance, time, and speed privately on this phone.</string>
+    <string name="g_ride_row_meta">%1$s · %2$s km/h avg</string>
+    <string name="g_ride_detail_duration">Duration</string>
+    <string name="g_ride_detail_distance">Distance</string>
+    <string name="g_ride_detail_avg">Avg speed</string>
+    <string name="g_ride_detail_max">Max speed</string>
+    <string name="g_ride_detail_points">GPS samples</string>
+    <string name="g_ride_delete">Delete ride</string>
+    <string name="g_clear_title">Clear ride history?</string>
+    <string name="g_clear_body">All saved rides will be permanently removed from this phone.</string>
+    <string name="g_clear_confirm">Clear all</string>
+    <string name="g_cancel">Cancel</string>
+    <string name="g_back">Back</string>
+
+    <!-- Setup Screen -->
+    <string name="g_setup_title">Setup</string>
+    <string name="g_setup_sub_paired">%1$s · v%2$s</string>
+    <string name="g_setup_sub_unpaired">No bike paired · v%1$s</string>
+    <string name="g_tile_fit">Dash fit</string>
+    <string name="g_tile_fit_sub">Circle crop &amp; zoom</string>
+    <string name="g_tile_wifi">Bike Wi-Fi</string>
+    <string name="g_tile_wifi_saved">Saved</string>
+    <string name="g_tile_wifi_unset">Pair your bike</string>
+    <string name="g_tile_joystick">Handlebar</string>
+    <string name="g_tile_joystick_sub">Joystick buttons</string>
+    <string name="g_tile_perms">Health &amp; perms</string>
+    <string name="g_tile_perms_ok">All ready</string>
+    <string name="g_tile_perms_need">%1$d needed</string>
+
+    <string name="g_sec_connection">Connection &amp; maps</string>
+    <string name="g_sec_audio_display">Alerts &amp; display</string>
+    <string name="g_sec_app">App</string>
+    <string name="g_sec_privacy">Privacy &amp; about</string>
+    <string name="g_sec_advanced">Dash &amp; advanced</string>
+    <string name="g_all_settings_title">All dash &amp; system settings</string>
+    <string name="g_all_settings_sub">Dash overlays, auto shutoff, calls, Gemini, profiles &amp; wallpaper</string>
+    <string name="g_weather_title">Weather &amp; info ring</string>
+    <string name="g_weather_sub">Forecast card, carousel &amp; rain/wind alerts</string>
+    <string name="g_server_title">Browser viewer</string>
+    <string name="g_server_sub">View Android Auto on any local browser</string>
+    <string name="g_logs_title">Ride logs &amp; diagnostics</string>
+    <string name="g_logs_sub">View session logs or share diagnostic zip</string>
+    <string name="g_keep_alive_title">Keep running guide</string>
+    <string name="g_keep_alive_sub">Phone-maker battery &amp; background settings</string>
+
+    <string name="g_auto_start_title">Auto-connect navigation on open</string>
+    <string name="g_auto_start_sub">Starts projecting maps immediately when you open Guerilla</string>
+    <string name="g_allow_saver_title">Allow Battery saver mode</string>
+    <string name="g_allow_saver_sub">Hides Battery saver tips; keep battery optimization exempt so maps stay alive</string>
+    <string name="g_auto_join_title">Auto-join bike Wi-Fi</string>
+    <string name="g_auto_join_sub">Connects automatically when your dash turns on</string>
+    <string name="g_map_look_title">Map appearance</string>
+    <string name="g_map_look_auto">Auto</string>
+    <string name="g_map_look_day">Day</string>
+    <string name="g_map_look_night">Night</string>
+    <string name="g_pace_title">Video smoothness</string>
+    <string name="g_pace_standard">Standard (4 fps)</string>
+    <string name="g_pace_smooth">Smooth (6 fps)</string>
+    <string name="g_encoder_title">Video encoder</string>
+    <string name="g_encoder_phone">Phone chip</string>
+    <string name="g_encoder_sw">Software</string>
+    <string name="g_lock_mode_title">Pocket screen lock</string>
+    <string name="g_lock_mode_sub">Shows a rain-safe hold-to-unlock screen while riding</string>
+    <string name="g_spoken_title">Headset voice alerts</string>
+    <string name="g_spoken_sub">Announces disconnects and low battery in your helmet</string>
+    <string name="g_metrics_title">Ride screen readouts</string>
+    <string name="g_metrics_sub">Choose which numbers appear while riding</string>
+    <string name="g_language_title">Language</string>
+    <string name="g_clear_history_title">Clear ride history</string>
+    <string name="g_clear_history_sub">Remove saved local trips</string>
+    <string name="g_privacy_row_title">Your data stays local</string>
+    <string name="g_privacy_row_sub">No account, no cloud, no analytics</string>
+    <string name="g_terms_title">Terms &amp; license</string>
+    <string name="g_terms_sub">GNU AGPL-3.0 open-source terms</string>
+    <string name="g_versions_title">Versions</string>
+    <string name="g_versions_sub">Guerilla %1$s · Android Auto %2$s</string>
+    <string name="g_aa_not_found">Not installed</string>
+
+    <!-- Customize Ride Sheet -->
+    <string name="g_sheet_metrics_title">Ride screen layout</string>
+    <string name="g_sheet_metrics_sub">Toggle or reorder what appears on your Ride screen.</string>
+    <string name="g_card_preview">Round dash preview</string>
+    <string name="g_card_health">Connection checks</string>
+    <string name="g_card_trip">Time &amp; distance</string>
+    <string name="g_card_fuel">Fuel range</string>
+    <string name="g_reset">Reset</string>
+
+    <!-- Secondary: Dash Fit -->
+    <string name="g_fit_title">Dash fit</string>
+    <string name="g_fit_hint">Match the round Tripper Dash bezel. Drag sliders to center Google Maps inside the circle.</string>
+    <string name="g_fit_mask">Show round bezel guide</string>
+    <string name="g_fit_zoom">Zoom</string>
+    <string name="g_fit_crop">Crop size</string>
+    <string name="g_fit_shift_x">Horizontal shift</string>
+    <string name="g_fit_shift_y">Vertical shift</string>
+    <string name="g_fit_touch">Phone touch pass-through</string>
+    <string name="g_fit_touch_sub">Lets you tap the preview to control Android Auto</string>
+    <string name="g_fit_reset">Reset to default</string>
+    <string name="g_fit_preview_waiting">Connect your dash to see the live map inside this circle.</string>
+
+    <!-- Secondary: Bike Wi-Fi -->
+    <string name="g_wifi_title">Bike Wi-Fi</string>
+    <string name="g_wifi_intro">Enter the Wi-Fi network shown on your Tripper Dash under Connectivity. Guerilla connects locally — no internet leaves your phone.</string>
+    <string name="g_wifi_radio_off">Phone Wi-Fi is currently turned off.</string>
+    <string name="g_wifi_open_panel">Open Wi-Fi</string>
+    <string name="g_wifi_ssid_label">Network name (SSID)</string>
+    <string name="g_wifi_ssid_hint">RE_XXXXXX</string>
+    <string name="g_wifi_pass_label">Password</string>
+    <string name="g_wifi_pass_hint">Dash Wi-Fi password</string>
+    <string name="g_wifi_save">Save network</string>
+    <string name="g_wifi_saved_badge">Saved on this phone</string>
+    <string name="g_wifi_forget">Forget bike</string>
+    <string name="g_wifi_forget_title">Forget this bike?</string>
+    <string name="g_wifi_forget_body">Guerilla will stop joining this network automatically until you pair it again.</string>
+
+    <!-- Secondary: Handlebar Controls -->
+    <string name="g_joy_title">Handlebar controls</string>
+    <string name="g_joy_mode_map">Map</string>
+    <string name="g_joy_mode_media">Media</string>
+    <string name="g_joy_tap">Tap</string>
+    <string name="g_joy_hold">Hold</string>
+    <string name="g_joy_up">Up</string>
+    <string name="g_joy_down">Down</string>
+    <string name="g_joy_left">Left</string>
+    <string name="g_joy_right">Right</string>
+    <string name="g_joy_center">Press</string>
+    <string name="g_joy_locked">Reserved by dash</string>
+    <string name="g_joy_pick_title">Choose action</string>
+    <string name="g_joy_act_nothing">Do nothing</string>
+    <string name="g_joy_act_prev">Previous item</string>
+    <string name="g_joy_act_next">Next item</string>
+    <string name="g_joy_act_confirm">Select</string>
+    <string name="g_joy_act_back">Back</string>
+    <string name="g_joy_act_home">Home</string>
+    <string name="g_joy_act_play">Play / pause</string>
+    <string name="g_joy_act_next_song">Next track</string>
+    <string name="g_joy_act_prev_song">Previous track</string>
+    <string name="g_joy_act_vol_up">Volume up</string>
+    <string name="g_joy_act_vol_down">Volume down</string>
+    <string name="g_joy_act_assistant">Voice assistant</string>
+    <string name="g_joy_act_zoom_in">Zoom in</string>
+    <string name="g_joy_act_zoom_out">Zoom out</string>
+    <string name="g_joy_act_swap">Switch map / music</string>
+    <string name="g_joy_act_nav">Open maps</string>
+    <string name="g_joy_act_music">Open music</string>
+    <string name="g_joy_act_info_ring">Cycle info ring</string>
+
+    <!-- Secondary: Permissions -->
+    <string name="g_perms_title">Health &amp; permissions</string>
+    <string name="g_perms_sub">Only what keeps maps connected while your phone stays locked.</string>
+    <string name="g_perms_allow">Allow</string>
+    <string name="g_perms_allowed">Allowed</string>
+    <string name="g_perms_allow_all">Grant missing</string>
+    <string name="g_perms_app_settings">Open Android app settings</string>
+
+    <!-- Secondary: Lock Screen -->
+    <string name="g_lock_connected">Projecting to dash</string>
+    <string name="g_lock_searching">Keeping connection alive</string>
+    <string name="g_lock_hold">Hold to unlock</string>
+    <string name="g_lock_hint">Screen dimmed to prevent accidental rain or pocket touches.</string>
+
+    <!-- Info Screens -->
+    <string name="g_about_title">Your data stays local</string>
+    <string name="g_about_p1">Guerilla runs completely on your phone. It talks directly to your motorcycle’s Tripper Dash over local Wi-Fi and uses Android Auto installed on your device.</string>
+    <string name="g_about_p2">There are no accounts, no cloud servers, no analytics, and no ads. Saved rides, Wi-Fi pairing, and display preferences never leave your phone.</string>
+    <string name="g_about_credits_link">Open-source credits</string>
+    <string name="g_about_terms_link">Terms &amp; AGPL-3.0 license</string>
+</resources>

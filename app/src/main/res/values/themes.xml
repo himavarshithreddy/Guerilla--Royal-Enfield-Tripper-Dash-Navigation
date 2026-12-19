@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Crisp Chalk light window background matches Compose canvas on cold start. -->
+    <style name="Theme.REau" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F2EFE9</item>
+        <item name="android:statusBarColor">#F2EFE9</item>
+        <item name="android:navigationBarColor">#F2EFE9</item>
+    </style>
+</resources>

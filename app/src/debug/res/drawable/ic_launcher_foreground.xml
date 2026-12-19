@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <bitmap
+            android:src="@drawable/ic_launcher_bg_art"
+            android:gravity="fill" />
+    </item>
+    <item
+        android:width="11dp"
+        android:height="11dp"
+        android:gravity="bottom|end"
+        android:right="25dp"
+        android:bottom="25dp">
+        <shape android:shape="oval">
+            <solid android:color="#F0A628" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_ride">Ride</string>
+    <string name="nav_bike">Bike</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="cockpit_start_nav">Connect</string>
+    <string name="cockpit_stop_nav">Stop</string>
+    <string name="cockpit_stopping">Stopping…</string>
+    <string name="cockpit_pocket_lock">Screen Lock</string>
+    <string name="cockpit_customize_cards">Customize</string>
+
+    <string name="cockpit_setup_title">Setup needed</string>
+    <string name="cockpit_setup_aa">Turn on Android Auto head unit server</string>
+    <string name="cockpit_setup_wifi">Pair your bike Wi-Fi</string>
+    <string name="cockpit_setup_perms">Allow permissions (%d needed)</string>
+    <string name="cockpit_setup_ready">Ready</string>
+    <string name="cockpit_setup_fix">Open</string>
+
+    <string name="cockpit_preview_title">Map Screen</string>
+    <string name="cockpit_preview_tap">Expand</string>
+    <string name="cockpit_preview_idle">Tap Connect to show Google Maps or Waze on your bike screen</string>
+    <string name="cockpit_aa_label">Phone</string>
+    <string name="cockpit_dash_label">Bike</string>
+    <string name="cockpit_status_connected">Connected</string>
+    <string name="cockpit_status_connecting">Connecting…</string>
+    <string name="cockpit_status_reconnecting">Reconnecting…</string>
+    <string name="cockpit_status_idle">Idle</string>
+    <string name="cockpit_status_off">Needs attention</string>
+
+    <string name="cockpit_card_aa_preview">Map Screen Preview</string>
+    <string name="cockpit_card_connection_health">Phone &amp; Bike Status</string>
+    <string name="cockpit_card_active_trip">Current Ride</string>
+    <string name="cockpit_card_fuel_range">Fuel Range</string>
+
+    <string name="cockpit_trip_live">Current Ride</string>
+    <string name="cockpit_trip_distance">Distance</string>
+    <string name="cockpit_trip_speed">Speed</string>
+    <string name="cockpit_trip_avg">Average</string>
+    <string name="cockpit_trip_gps_on">GPS active</string>
+    <string name="cockpit_trip_gps_off">Timer only</string>
+
+    <string name="cockpit_bike_telemetry">Bike</string>
+    <string name="cockpit_trips_title">Past Rides</string>
+    <string name="cockpit_trips_summary">%1$d rides · %2$s</string>
+    <string name="cockpit_trips_empty">No rides recorded yet. Tap Connect to record your first ride on this phone.</string>
+    <string name="cockpit_trips_clear">Clear Rides</string>
+    <string name="cockpit_trips_clear_confirm">Delete all saved rides from this phone?</string>
+    <string name="cockpit_trip_delete">Delete</string>
+
+    <string name="cockpit_cards_sheet_title">Customize Ride Screen</string>
+    <string name="cockpit_cards_sheet_sub">Choose which sections appear on your Ride screen and their order.</string>
+    <string name="cockpit_cards_reset">Reset</string>
+
+    <string name="cockpit_cat_connection">Bike &amp; Connection</string>
+    <string name="cockpit_cat_navigation">Maps &amp; Screen Fit</string>
+    <string name="cockpit_cat_joystick">Handlebar &amp; Calls</string>
+    <string name="cockpit_cat_hud">Bike Screen Overlays</string>
+    <string name="cockpit_cat_appearance">Language</string>
+    <string name="cockpit_cat_local">Local Data &amp; Recordings</string>
+    <string name="cockpit_cat_about">About Guerilla</string>
+
+    <string name="cockpit_screen_fit_title">Screen Fit</string>
+    <string name="cockpit_screen_fit_sub">Adjust map crop, zoom, and position for your bike screen</string>
+    <string name="cockpit_wifi_pairing_title">Bike Wi-Fi</string>
+    <string name="cockpit_permissions_title">Permissions</string>
+    <string name="cockpit_about_data_title">Privacy &amp; Credits</string>
+    <string name="cockpit_terms_title">Terms of Use</string>
+
+    <string name="cockpit_auto_wifi_title">Connect to bike Wi-Fi automatically</string>
+    <string name="cockpit_auto_wifi_sub">Join the bike hotspot automatically when in range</string>
+    <string name="cockpit_map_theme_auto">Auto</string>
+    <string name="cockpit_map_theme_light">Light</string>
+    <string name="cockpit_map_theme_dark">Dark</string>
+    <string name="cockpit_answer_calls_title">Answer &amp; end calls with handlebar</string>
+    <string name="cockpit_record_video_title">Save video stream locally</string>
+    <string name="cockpit_fit_short">Fit</string>
+</resources>

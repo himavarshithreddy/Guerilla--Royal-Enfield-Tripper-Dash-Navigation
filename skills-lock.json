@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "skills": {
+    "banner-design": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "computedHash": "0645bfc33632c7b332e649e35738ea807e1571436289cdaf86bebe6660c693ec"
+    },
+    "brand": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "computedHash": "2d3da813672e7b5a8470e53e86b12623053e946ba1dbdc26dd9e704a45bc3578"
+    },
+    "design": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/design/SKILL.md",
+      "computedHash": "ad6e075b72e3c3a090660f6d3ac7c864a69aad2a6836b667a8e98b8856479952"
+    },
+    "design-system": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "computedHash": "7f75ef54addfeafcab65d7f3505800595c3d43c3df5c4070fa415a3492f59d86"
+    },
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "computedHash": "1de710a849b303f915aed0f9bde2e8df3d4b48d24c6da51d49a0cdda929da55c"
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "computedHash": "1670ffcbb68dba2779efa35ccef739b3966874d404ea2ad2f65310cdd42cba75"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "106acf230014cbb43ca34e6410371321b56ca742f9ee0442e8ec05bf02eb0384"
+    },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "7779f1ecad9ecfbad47dcea77526216e20a5feb0b929bdd7234d0b783857d92d"
+    },
+    "slides": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/slides/SKILL.md",
+      "computedHash": "c27a4e6f6101cb45f9a717888784aba649c1c516cd1a1e9871f630ab15ad1800"
+    },
+    "taste-copywriting": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "skillPath": "skills/taste-copywriting/SKILL.md",
+      "computedHash": "91047a48250ce8db5663c73c50fdd90fd8dd321d2133d3a8e8056e754e6eba2d"
+    },
+    "ui-accessibility": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-accessibility/SKILL.md",
+      "computedHash": "a23cf63e95da73c0f7708261503ff92501d7bd48fb18c9f1ead2898faa09b1b5"
+    },
+    "ui-anti-slop": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-anti-slop/SKILL.md",
+      "computedHash": "f0bf6abb42c47d08b6254f8c700389a0f6ad5917f4e022a9dabd16e64fd73fa4"
+    },
+    "ui-assets": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-assets/SKILL.md",
+      "computedHash": "bebcadd9da524b71feab44dc506b11ab550694d3dc46ea2d68f7b885d29a6085"
+    },
+    "ui-cinematic-motion": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-cinematic-motion/SKILL.md",
+      "computedHash": "34c3c88f662f0b50ffdaec3c56c1b773c5f9f5069766b6dba7582e97fa6736ac"
+    },
+    "ui-components-design-system": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-components-design-system/SKILL.md",
+      "computedHash": "168d2463cc849e3a7cb37512034e7f474f4a6082282263c3622ce42075cf9b89"
+    },
+    "ui-composition-engine": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-composition-engine/SKILL.md",
+      "computedHash": "fbcb943127ab1446e1dda697467ca8dbc3e447388c0684dadf31aa71cfc55833"
+    },
+    "ui-creative-director": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-creative-director/SKILL.md",
+      "computedHash": "04ee66f7961744cd944c77536d88c911efa1ba5113acc7798a0e807fbb66cc21"
+    },
+    "ui-design-dials": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-design-dials/SKILL.md",
+      "computedHash": "f2cd221bfc8d296a4a2c64b3e1a2e626733a701cf9be9034ea7ffe2ea8ac6acc"
+    },
+    "ui-design-direction": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-design-direction/SKILL.md",
+      "computedHash": "77fed90d49370d480fc3bd5239442d43766ad451b549842c810497fbfcd61adb"
+    },
+    "ui-design-memory": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-design-memory/SKILL.md",
+      "computedHash": "51146a591902c033fdaed23a13b2f3eb996a5880c44db69f7bbc9331bfd77ca5"
+    },
+    "ui-flutter": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-flutter/SKILL.md",
+      "computedHash": "27605e70264db59a0a5206b649200f60c556ca686257932a8e2f5a88d8132073"
+    },
+    "ui-gsap-animation": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-gsap-animation/SKILL.md",
+      "computedHash": "2d3ecba766e13e78f93445e0f61833af6878a7be647a2def53606db36775abb6"
+    },
+    "ui-layout-responsive": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-layout-responsive/SKILL.md",
+      "computedHash": "757a92dbd1c3300870d8b0f8a044a9fd747a9d106f7a32eee53fb112c3fd1c78"
+    },
+    "ui-master": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-master/SKILL.md",
+      "computedHash": "dd677d4cf32e25de2c192ef04102d6a010b2ebe5b9198208e4654d997cb3fd7f"
+    },
+    "ui-media-composition": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-media-composition/SKILL.md",
+      "computedHash": "1da0c9dc5b5f2556abceb29a319fcb16c7773323af5993beb14dca8a89cf20da"
+    },
+    "ui-mobile": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-mobile/SKILL.md",
+      "computedHash": "e098ced446901bce46d432fe3622ed7e15186fcf29442f889f01a66b5c34c363"
+    },
+    "ui-motion": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-motion/SKILL.md",
+      "computedHash": "56ec48e5155d265d8a6eef71835dea4862e19e595480ea749ea333e6c4d9c6fa"
+    },
+    "ui-preflight": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-preflight/SKILL.md",
+      "computedHash": "0f9a7886d62306b21be870fc2665c76eac17752585510f37843923da2e36cfd6"
+    },
+    "ui-react": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-react/SKILL.md",
+      "computedHash": "159408c676a6252bacf91069dfebe5c88a0647bf121fa4e3810f365c8fa35d22"
+    },
+    "ui-reference-first": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-reference-first/SKILL.md",
+      "computedHash": "b0fae08382be990243a81e12da4b40a874550d278d201173043c17eac709117c"
+    },
+    "ui-scroll-storytelling": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-scroll-storytelling/SKILL.md",
+      "computedHash": "c270c98db317e07188f2b85bd13e2f907d660906825292ac9f621105f5ebc437"
+    },
+    "ui-styling": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "computedHash": "56e24c22a72d00f3cf034e9a3f4645785f3fcae91793bb4d9ad1a72513d718ca"
+    },
+    "ui-tool-discovery": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-tool-discovery/SKILL.md",
+      "computedHash": "54470b72d8d947ed4afad9431786734fd2f531480ff0ed73e778bd7dd49fd617"
+    },
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "computedHash": "c527f731c6d6f391c34608355e9b3bc61071e4de4931895d184ab13f9474a785"
+    },
+    "ui-visual-critic": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-visual-critic/SKILL.md",
+      "computedHash": "89a4061e904582928ea99666267d05731e13281b08df9e51670f72d6e2f775e7"
+    },
+    "ui-visual-qa": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-visual-qa/SKILL.md",
+      "computedHash": "3e872eaf0937be0437d576308cb28d7d794d95e697e128ec1cfd332cbd38f7b6"
+    },
+    "ui-web": {
+      "source": "thakur698/universal-ui-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui-web/SKILL.md",
+      "computedHash": "3b594f5e308494f3c65e8e61d52199b4ea70da51a1a0516c4984632a5d359e0c"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "computedHash": "c0a42a031832ef356aa550855ab608eb36f919d0e6460bbca6958f516b022424"
+    }
+  }
+}
