@@ -419,6 +419,7 @@ class MainActivity : ComponentActivity() {
                         onOpenTips = { page = SettingsPage.TIPS },
                         onClearTrips = { tripRepo.clearAll() },
                         onDeleteTrip = { tripRepo.deleteTrip(it) },
+                        onRestoreTrip = { tripRepo.restoreTrip(it) },
                         onLanguage = { com.reau.app.settings.AppLanguages.set(this, it) },
                         onSaveSettings = saveSettings,
                         extras = mainExtras {

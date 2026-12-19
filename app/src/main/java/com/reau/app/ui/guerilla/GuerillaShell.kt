@@ -72,6 +72,7 @@ fun GuerillaShell(
     onOpenTips: () -> Unit,
     onClearTrips: () -> Unit,
     onDeleteTrip: (String) -> Unit,
+    onRestoreTrip: (com.reau.app.trips.TripRecord) -> Unit = {},
     onLanguage: (AppLanguage) -> Unit,
     onSaveSettings: (REauSettings) -> Unit,
     extras: MainExtras,
@@ -122,6 +123,7 @@ fun GuerillaShell(
                             dashName = state.dashName,
                             onOpenWifi = onOpenWifi,
                             onDeleteTrip = onDeleteTrip,
+                            onRestoreTrip = onRestoreTrip,
                             onClearTrips = onClearTrips,
                         )
                         GuerillaSpace.SETUP -> GuerillaSetupScreen(

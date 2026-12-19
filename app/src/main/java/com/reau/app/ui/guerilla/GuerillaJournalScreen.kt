@@ -1,7 +1,9 @@
 package com.reau.app.ui.guerilla
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,9 +21,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.rememberSwipeToDismissBoxState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,20 +74,41 @@ import com.reau.app.ui.theme.GuerillaNumeric
 import com.reau.app.ui.theme.LocalREauStatus
 import java.util.Locale
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun GuerillaJournalScreen(
     trips: List<TripRecord>,
     dashName: String,
     onOpenWifi: () -> Unit,
     onDeleteTrip: (String) -> Unit,
+    onRestoreTrip: (TripRecord) -> Unit = {},
     onClearTrips: () -> Unit,
 ) {
     val status = LocalREauStatus.current
     val locale = displayLocale()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val snackbarScope = rememberCoroutineScope()
+    val deletedMsg = stringResource(R.string.g_ride_deleted)
+    val undoLabel = stringResource(R.string.g_ride_undo)
+    val deleteWithUndo: (TripRecord) -> Unit = { trip ->
+        onDeleteTrip(trip.id)
+        snackbarScope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            val result = snackbarHostState.showSnackbar(
+                message = deletedMsg,
+                actionLabel = undoLabel,
+                duration = SnackbarDuration.Short,
+            )
+            if (result == SnackbarResult.ActionPerformed) {
+                onRestoreTrip(trip)
+            }
+        }
+    }
     val readings by DashReadings.all.collectAsStateWithLifecycle()
     val dashSettings by DashReadings.settings.collectAsStateWithLifecycle()
 
     var selectedTrip by remember { mutableStateOf<TripRecord?>(null) }
+    var tripToDelete by remember { mutableStateOf<TripRecord?>(null) }
     var askClear by rememberSaveable { mutableStateOf(false) }
 
     val totalDistanceKm = remember(trips) { trips.sumOf { it.distanceMeters } / 1000.0 }
@@ -93,6 +126,7 @@ fun GuerillaJournalScreen(
     val partitions = remember(readings) { DashReport.partitions(readings["0B02"]?.hex) }
     val hasAnyDashReading = rangeKm != null || absState != null || lowFuel != null || partitions.isNotEmpty()
 
+    Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
         GuerillaScreenHeader(
             title = stringResource(R.string.g_journal_title),
@@ -257,43 +291,88 @@ fun GuerillaJournalScreen(
                 val distText = String.format(Locale.US, "%.1f km", trip.distanceMeters / 1000.0)
                 val avgText = Math.round(trip.avgSpeedMps * 3.6f).toString()
                 val topText = Math.round(trip.maxSpeedMps * 3.6f).toString()
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable(role = Role.Button) { selectedTrip = trip }
-                        .padding(start = if (index == 0) 22.dp else 24.dp, end = 24.dp, top = 16.dp, bottom = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    if (index == 0) {
+                val dismissState = rememberSwipeToDismissBoxState()
+                LaunchedEffect(dismissState.currentValue) {
+                    if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) {
+                        deleteWithUndo(trip)
+                    }
+                }
+                SwipeToDismissBox(
+                    state = dismissState,
+                    enableDismissFromStartToEnd = false,
+                    backgroundContent = {
                         Box(
                             Modifier
-                                .size(width = 2.dp, height = 36.dp)
-                                .background(MaterialTheme.colorScheme.primary),
+                                .fillMaxSize()
+                                .background(MaterialTheme.colorScheme.error.copy(alpha = 0.16f))
+                                .padding(horizontal = 24.dp),
+                            contentAlignment = Alignment.CenterEnd,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.g_ride_delete),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
+                    },
+                ) {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.background)
+                            .combinedClickable(
+                                role = Role.Button,
+                                onClick = { selectedTrip = trip },
+                                onLongClick = { tripToDelete = trip },
+                            )
+                            .padding(start = if (index == 0) 22.dp else 24.dp, end = 24.dp, top = 16.dp, bottom = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        if (index == 0) {
+                            Box(
+                                Modifier
+                                    .size(width = 2.dp, height = 36.dp)
+                                    .background(MaterialTheme.colorScheme.primary),
+                            )
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                text = dateText,
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = MaterialTheme.colorScheme.onBackground,
+                            )
+                            Text(
+                                text = "${formatDurationHuman(trip.durationMs)} · $avgText avg · $topText max",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Text(
+                            text = distText,
+                            style = GuerillaNumeric.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
+                            color = if (index == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground,
                         )
                     }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text(
-                            text = dateText,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.onBackground,
-                        )
-                        Text(
-                            text = "${formatDurationHuman(trip.durationMs)} · $avgText avg · $topText max",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Text(
-                        text = distText,
-                        style = GuerillaNumeric.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
-                        color = if (index == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground,
-                    )
                 }
             }
             Spacer(Modifier.height(24.dp))
         }
         }
+    }
+    SnackbarHost(
+        hostState = snackbarHostState,
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) { data ->
+        Snackbar(
+            snackbarData = data,
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onBackground,
+            actionColor = MaterialTheme.colorScheme.primary,
+        )
+    }
     }
 
     selectedTrip?.let { trip ->
@@ -344,6 +423,30 @@ fun GuerillaJournalScreen(
                 }
             }
         }
+    }
+
+    tripToDelete?.let { trip ->
+        AlertDialog(
+            onDismissRequest = { tripToDelete = null },
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            title = { Text(stringResource(R.string.g_ride_delete), style = MaterialTheme.typography.headlineSmall) },
+            text = { Text(dayAndTime(trip.startedAtMs, locale), style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        deleteWithUndo(trip)
+                        tripToDelete = null
+                    },
+                ) {
+                    Text(stringResource(R.string.g_ride_delete), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { tripToDelete = null }) {
+                    Text(stringResource(R.string.g_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            },
+        )
     }
 
     if (askClear) {

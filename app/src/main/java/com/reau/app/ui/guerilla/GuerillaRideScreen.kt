@@ -142,7 +142,6 @@ fun GuerillaRideScreen(
     val showFuel = cards.find { it.id == DashboardCardId.FUEL_RANGE }?.enabled != false
 
     var showReadinessSheet by rememberSaveable { mutableStateOf(false) }
-    var askStopRide by rememberSaveable { mutableStateOf(false) }
 
     val rangeKm = remember(readings) { DashReport.rangeKm(readings["0C07"]?.hex) }
     val rangeText = rangeKm?.let { DashReport.rangeText(it, dashSettings.distance) }
@@ -320,7 +319,7 @@ fun GuerillaRideScreen(
                     }
                     GuerillaPrimaryButton(
                         label = stringResource(R.string.g_btn_stop_ride),
-                        onClick = { askStopRide = true },
+                        onClick = onToggleProjection,
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.weight(if (state.lockModeOn) 1.4f else 1f),
@@ -368,40 +367,6 @@ fun GuerillaRideScreen(
         ReadinessSheet(
             items = readinessItems,
             onDismiss = { showReadinessSheet = false },
-        )
-    }
-
-    if (askStopRide) {
-        AlertDialog(
-            onDismissRequest = { askStopRide = false },
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            titleContentColor = MaterialTheme.colorScheme.onBackground,
-            textContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            title = { Text(stringResource(R.string.g_stop_confirm_title), style = MaterialTheme.typography.headlineSmall) },
-            text = { Text(stringResource(R.string.g_stop_confirm_body), style = MaterialTheme.typography.bodyMedium) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        askStopRide = false
-                        onToggleProjection()
-                    },
-                ) {
-                    Text(
-                        stringResource(R.string.g_stop_confirm_yes),
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { askStopRide = false }) {
-                    Text(
-                        stringResource(R.string.g_stop_confirm_no),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                }
-            },
         )
     }
 }

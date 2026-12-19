@@ -37,6 +37,17 @@ class TripRepository(private val file: File) {
         }
     }
 
+    fun restoreTrip(record: TripRecord) {
+        synchronized(lock) {
+            if (_trips.value.any { it.id == record.id }) return
+            val updated = (_trips.value + record)
+                .sortedByDescending { it.startedAtMs }
+                .take(MAX_STORED_TRIPS)
+            _trips.value = updated
+            writeToDisk(updated)
+        }
+    }
+
     fun clearAll() {
         synchronized(lock) {
             _trips.value = emptyList()
