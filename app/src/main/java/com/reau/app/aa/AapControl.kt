@@ -192,10 +192,14 @@ internal class AapControlSensor(private val aapTransport: AapTransport) : AapCon
         if (request.type.number == SENSOR_DRIVING_STATUS) {
             aapTransport.send(DrivingStatusEvent(Sensors.SensorBatch.DrivingStatusData.Status.UNRESTRICTED))
         }
+        if (request.type.number == SENSOR_PARKING_BRAKE) {
+            aapTransport.send(ParkingBrakeEvent(parked = true))
+        }
         return 0
     }
 
     private companion object {
+        const val SENSOR_PARKING_BRAKE = 7
         const val SENSOR_NIGHT = 10
         const val SENSOR_DRIVING_STATUS = 13
     }
@@ -376,6 +380,7 @@ internal class AapControlGateway(
         }
         if (channel == Channel.ID_SEN) {
             aapTransport.send(DrivingStatusEvent(Sensors.SensorBatch.DrivingStatusData.Status.UNRESTRICTED))
+            aapTransport.send(ParkingBrakeEvent(parked = true))
         }
         return 0
     }

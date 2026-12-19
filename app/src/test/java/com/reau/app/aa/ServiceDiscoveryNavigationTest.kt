@@ -48,6 +48,14 @@ class ServiceDiscoveryNavigationTest {
                 .setHeadUnitMake("Guerilla")
                 .setHeadUnitModel("Guerilla")
                 .setHeadUnitSoftwareVersion(com.reau.app.BuildConfig.VERSION_NAME))
+            val sen = servicesList.indexOfFirst { it.id == Channel.ID_SEN }
+            setServices(sen, getServices(sen).toBuilder().apply {
+                sensorSourceService = Control.Service.SensorSourceService.newBuilder()
+                    .addSensors(Control.Service.SensorSourceService.Sensor.newBuilder().setType(com.reau.app.aa.proto.Sensors.SensorType.DRIVING_STATUS))
+                    .addSensors(Control.Service.SensorSourceService.Sensor.newBuilder().setType(com.reau.app.aa.proto.Sensors.SensorType.PARKING_BRAKE))
+                    .addSensors(Control.Service.SensorSourceService.Sensor.newBuilder().setType(com.reau.app.aa.proto.Sensors.SensorType.NIGHT))
+                    .build()
+            })
             val i = servicesList.indexOfFirst { it.id == Channel.ID_INP }
             setServices(i, getServices(i).toBuilder().apply {
                 inputSourceService = inputSourceService.toBuilder().addKeycodesSupported(3).addKeycodesSupported(84)

@@ -203,7 +203,7 @@ class ServiceDiscoveryResponse(config: AaConfig) :
         private fun sensors(): Control.Service = Control.Service.newBuilder().apply {
             id = Channel.ID_SEN
             sensorSourceService = Control.Service.SensorSourceService.newBuilder().apply {
-                for (type in listOf(Sensors.SensorType.DRIVING_STATUS, Sensors.SensorType.NIGHT)) {
+                for (type in listOf(Sensors.SensorType.DRIVING_STATUS, Sensors.SensorType.PARKING_BRAKE, Sensors.SensorType.NIGHT)) {
                     addSensors(Control.Service.SensorSourceService.Sensor.newBuilder().setType(type))
                 }
             }.build()

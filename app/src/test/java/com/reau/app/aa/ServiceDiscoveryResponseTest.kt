@@ -42,7 +42,7 @@ class ServiceDiscoveryResponseTest {
     @Test
     fun `sensors are the driving status and night, nothing else`() {
         val sensors = response().service(Channel.ID_SEN).sensorSourceService.sensorsList.map { it.type }
-        assertEquals(listOf(Sensors.SensorType.DRIVING_STATUS, Sensors.SensorType.NIGHT), sensors)
+        assertEquals(listOf(Sensors.SensorType.DRIVING_STATUS, Sensors.SensorType.PARKING_BRAKE, Sensors.SensorType.NIGHT), sensors)
     }
 
     @Test

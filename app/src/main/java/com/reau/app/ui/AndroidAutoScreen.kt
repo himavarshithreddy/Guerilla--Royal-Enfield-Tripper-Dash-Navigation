@@ -5,6 +5,7 @@ import android.view.SurfaceView
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,10 +32,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -88,6 +92,49 @@ fun AndroidAutoScreen(
     var dismissed by rememberSaveable { mutableStateOf(false) }
     var manualFull by rememberSaveable { mutableStateOf(false) }
     var selectedTab by remember(fit?.screen) { mutableStateOf(FitTab.opening(fit?.screen ?: com.reau.app.aa.AaScreen.APPS)) }
+    val latestFit by rememberUpdatedState(fit)
+    val latestTab by rememberUpdatedState(selectedTab)
+    var dragAccumX by remember { mutableFloatStateOf(0f) }
+    var dragAccumY by remember { mutableFloatStateOf(0f) }
+    val onDragMask: ((Float, Float, Int, Int) -> Unit)? = if (fit != null) {
+        { dx, dy, boxW, boxH ->
+            val f = latestFit
+            if (f != null) {
+                val viewport = com.reau.app.video.CompositorMath.previewViewport(
+                    com.reau.app.aa.AaVideo.WIDTH, com.reau.app.aa.AaVideo.HEIGHT, boxW, boxH,
+                )
+                if (viewport.w > 0 && viewport.h > 0) {
+                    dragAccumX += dx * com.reau.app.aa.AaVideo.WIDTH.toFloat() / viewport.w
+                    dragAccumY += dy * com.reau.app.aa.AaVideo.HEIGHT.toFloat() / viewport.h
+                    val stepX = dragAccumX.toInt()
+                    val stepY = dragAccumY.toInt()
+                    if (stepX != 0 || stepY != 0) {
+                        dragAccumX -= stepX
+                        dragAccumY -= stepY
+                        val s = f.settings
+                        val tab = latestTab
+                        val p = if (tab == FitTab.NAV) s.navFit else s.appsFit
+                        val updated = when (p.fit) {
+                            com.reau.app.settings.Fit.CROP -> {
+                                val (rangeX, rangeY) = com.reau.app.video.FrameFit.cropRange(s.content, p.cropPercent, s.frameSize)
+                                val baseX = p.cropX ?: ((rangeX.first + rangeX.last) / 2)
+                                val baseY = p.cropY ?: ((rangeY.first + rangeY.last) / 2)
+                                p.copy(
+                                    cropX = (baseX + stepX).coerceIn(rangeX),
+                                    cropY = (baseY + stepY).coerceIn(rangeY),
+                                )
+                            }
+                            com.reau.app.settings.Fit.WHOLE_VISIBLE -> p.copy(
+                                moveX = (p.moveX - stepX).coerceIn(com.reau.app.settings.REauSettings.MOVE),
+                                moveY = (p.moveY - stepY).coerceIn(com.reau.app.settings.REauSettings.MOVE),
+                            )
+                        }
+                        f.change(if (tab == FitTab.NAV) s.copy(navFit = updated) else s.withAppsFit(updated))
+                    }
+                }
+            }
+        }
+    } else null
     val activeMask = mask?.let { m ->
         if (fit != null) {
             val mapping = if (selectedTab == FitTab.NAV) fit.settings.navMapping else fit.settings.mapping
@@ -150,7 +197,7 @@ fun AndroidAutoScreen(
                 }
                 Box(if (full) Modifier.fillMaxSize() else Modifier.fillMaxWidth()) {
                     Column(if (full) Modifier.fillMaxSize() else Modifier.fillMaxWidth()) {
-                        PictureBox(full, touch, activeMask, fit != null, stats, button)
+                        PictureBox(full, touch, activeMask, fit != null, stats, button, onDragMask)
                     }
                     if (full && manualFull) {
                         androidx.compose.material3.IconButton(
@@ -193,6 +240,7 @@ fun AndroidAutoScreen(
 @Composable
 private fun ColumnScope.PictureBox(
     full: Boolean, touch: Boolean, mask: AaScreenMask?, withFit: Boolean, stats: StatsOverlay?, button: ButtonOverlay?,
+    onDragMask: ((Float, Float, Int, Int) -> Unit)? = null,
 ) {
     // With the fit here, the picture takes just its own shape and the fit scrolls under it
     val picture = if (withFit) Modifier.fillMaxWidth().aspectRatio(PICTURE_SHAPE) else Modifier.fillMaxWidth().weight(1f)
@@ -218,7 +266,20 @@ private fun ColumnScope.PictureBox(
         )
         if (!full && mask != null) {
             // Over the picture, drawing only: the finger still reaches the picture under it.
-            if (mask.on) PanelMaskOverlay(mask, Modifier.matchParentSize().testTag("aa_screen_mask"))
+            if (mask.on) {
+                val dragModifier = if (onDragMask != null) {
+                    val currentDrag by rememberUpdatedState(onDragMask)
+                    Modifier.pointerInput(Unit) {
+                        detectDragGestures { change, dragAmount ->
+                            change.consume()
+                            currentDrag(dragAmount.x, dragAmount.y, size.width, size.height)
+                        }
+                    }
+                } else {
+                    Modifier
+                }
+                PanelMaskOverlay(mask, Modifier.matchParentSize().then(dragModifier).testTag("aa_screen_mask"))
+            }
             // The stats text where it lands on the dash's frame, with the switch on; a sample of its numbers.
             if (stats?.on == true) StatsOverlayPreview(mask, stats, Modifier.matchParentSize().testTag("aa_screen_stats"))
             // The last-button text likewise: the last press, or a sample before any.
