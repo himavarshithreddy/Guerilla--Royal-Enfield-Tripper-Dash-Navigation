@@ -16,6 +16,9 @@ data class LinkSample(
     val powerSave: Boolean? = null,
     val screenOn: Boolean? = null,
     val viaDashNetwork: Boolean = true,
+    val wifiStandard: Int? = null,
+    val mtu: Int? = null,
+    val iface: String? = null,
 )
 
 /** The text of the link in the ride log: one moment, and a short trend. All pure, so the JVM tests cover it. */
@@ -37,14 +40,30 @@ object LinkReport {
         else -> "6 GHz"
     }
 
+    /** Human-readable Wi-Fi standard name for `WifiInfo.getWifiStandard()`, or null when unknown/unavailable. */
+    fun standardName(std: Int?): String? = when (std) {
+        WIFI_STD_LEGACY -> "11a/b/g"
+        WIFI_STD_11N -> "11n"
+        WIFI_STD_11AC -> "11ac"
+        WIFI_STD_11AX -> "11ax"
+        WIFI_STD_11AD -> "11ad"
+        WIFI_STD_11BE -> "11be"
+        else -> null
+    }
+
     /** One moment: `rssi=-62 dBm tx=72 rx=72 Mbps 5 GHz powersave=off screen=on`, with `?` for what is unknown. */
     fun describe(s: LinkSample?): String {
         if (s == null) return "no reading"
         val rssi = s.rssiDbm?.let { "$it dBm" } ?: "?"
         val tx = s.txMbps?.toString() ?: "?"
         val rx = s.rxMbps?.toString() ?: "?"
+        val extra = buildList {
+            standardName(s.wifiStandard)?.let { add("std=$it") }
+            s.iface?.let { add("iface=$it") }
+            s.mtu?.let { add("mtu=$it") }
+        }.let { if (it.isEmpty()) "" else " " + it.joinToString(" ") }
         val where = if (s.viaDashNetwork) "" else " (NOT the dash network: the phone's active Wi-Fi)"
-        return "rssi=$rssi tx=$tx rx=$rx Mbps ${band(s.mhz)} powersave=${flag(s.powerSave)} screen=${flag(s.screenOn, "on", "off")}$where"
+        return "rssi=$rssi tx=$tx rx=$rx Mbps ${band(s.mhz)} powersave=${flag(s.powerSave)} screen=${flag(s.screenOn, "on", "off")}$extra$where"
     }
 
     /** The history's trend, oldest first: `last 60 s, every 5 s: rssi -58 -60 -70 | tx 72 72 24`. */
@@ -68,6 +87,13 @@ object LinkReport {
         }
         return "link at failure: $moment | ${trend(history)}"
     }
+
+    private const val WIFI_STD_LEGACY = 1
+    private const val WIFI_STD_11N = 4
+    private const val WIFI_STD_11AC = 5
+    private const val WIFI_STD_11AX = 6
+    private const val WIFI_STD_11AD = 7
+    private const val WIFI_STD_11BE = 8
 
     private fun flag(v: Boolean?, yes: String = "on", no: String = "off") = when (v) {
         null -> "?"

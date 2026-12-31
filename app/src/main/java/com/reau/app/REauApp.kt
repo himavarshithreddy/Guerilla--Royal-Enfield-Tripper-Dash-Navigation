@@ -39,6 +39,7 @@ class REauApp : Application() {
             room?.lines()?.forEach { RideDiagnostics.log("diag", it) }
         }
         RideDiagnostics.init(this)
+        com.reau.app.data.IncidentCorrelator.init(com.reau.app.data.AppFolders.diag(this))
         val settings = SettingsStore.open(this).load()
         // The log as the rider left it (on by default; off, nothing is written).
         RideDiagnostics.enabled = settings.rideLog
@@ -62,7 +63,7 @@ class REauApp : Application() {
                 android.os.StrictMode.VmPolicy.Builder().detectLeakedClosableObjects().detectLeakedRegistrationObjects().penaltyLog().build(),
             )
         }
-        // The detailed log as the rider left it (on by default in a debug build, off in a release).
+        // The detailed log as the rider left it (on by default).
         DetailedLog.enabled = settings.detailedLog
         // What the dash told REau the last times, for the screen "Dados da moto" (decrypts, so off the main thread).
         kotlin.concurrent.thread(name = "dash-readings") {

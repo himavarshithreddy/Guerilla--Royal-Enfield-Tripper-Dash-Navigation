@@ -91,8 +91,8 @@ data class REauSettings(
     val navProfileMode: NavProfileMode = NavProfileMode.PESSIMISTA,
     /** Android joins the bike's Wi-Fi by itself (a network suggestion), on by default. */
     val autoJoinWifi: Boolean = true,
-    /** Dash packets and Android Auto messages go to the ride log: on by default in a debug build; in a release it starts off and the rider can switch it on. */
-    val detailedLog: Boolean = com.reau.app.BuildConfig.DEBUG,
+    /** Dash packets and Android Auto messages go to the ride log: on by default in all builds; the rider can still switch it off. */
+    val detailedLog: Boolean = true,
     /** The ride log (and the logcat copy) can be switched off on the screen; on by default. */
     val rideLog: Boolean = true,
     /**
@@ -320,8 +320,8 @@ data class REauSettings(
      */
     fun resumeAfterKillInUse(@Suppress("UNUSED_PARAMETER") debugBuild: Boolean = com.reau.app.BuildConfig.DEBUG): Boolean = resumeAfterKill
 
-    /** Whether the new reaction to a quiet dash is in force: enabled for all builds to keep navigation connected. */
-    fun quietReactionInUse(@Suppress("UNUSED_PARAMETER") debugBuild: Boolean = com.reau.app.BuildConfig.DEBUG): Boolean = quietReaction
+    /** Whether the new reaction to a quiet dash is in force: only in a debug build, when its switch ([quietReaction]) is on. */
+    fun quietReactionInUse(debugBuild: Boolean = com.reau.app.BuildConfig.DEBUG): Boolean = debugBuild && quietReaction
 
     /** The stats text as the compositor takes it: never on a release build, whatever a phone saved (its switch is a debug build's only). */
     val overlay: StatsOverlay get() = StatsOverlay(statsOverlay && com.reau.app.BuildConfig.DEBUG, statsX, statsY, statsSize)

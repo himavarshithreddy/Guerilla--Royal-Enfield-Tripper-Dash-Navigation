@@ -461,6 +461,7 @@ class MainActivity : ComponentActivity() {
         onBack = onBack,
         onPickCardImage = { pickCardImage.launch(arrayOf("image/*")) },
         onShareLogs = { DiagnosticsExport.shareFrom(this, withRecordings = it) },
+        onDownloadLogs = { DiagnosticsExport.downloadFrom(this, withRecordings = it) },
         onLanguage = { com.reau.app.settings.AppLanguages.set(this, it) },
         onViewLogs = { open(SettingsPage.LOGS) },
         onAskWifiList = { askWifiList.launch(StartAsks.LOCATION.toTypedArray()) },
@@ -939,9 +940,12 @@ private fun SettingsPageFromSettings(
         SettingsPage.KEEP_ALIVE -> com.reau.app.ui.KeepAliveRoute(activity, back)
         SettingsPage.CREDITS -> com.reau.app.ui.CreditsScreen(back) { copyAddress(activity, it) }
         SettingsPage.TERMS -> com.reau.app.ui.TermsScreen(gate = false, onAccept = {}, onDecline = {}, onBack = back)
-        SettingsPage.LOGS -> com.reau.app.ui.LogViewerScreen(RideDiagnostics.logDir(), onBack) {
-            DiagnosticsExport.shareFrom(activity, withRecordings = false)
-        }
+        SettingsPage.LOGS -> com.reau.app.ui.LogViewerScreen(
+            RideDiagnostics.logDir(),
+            onBack,
+            onShare = { DiagnosticsExport.shareFrom(activity, withRecordings = false) },
+            onDownload = { DiagnosticsExport.downloadFrom(activity, withRecordings = false) },
+        )
         else -> PermissionsPage(activity, rows, locationAllowed, functions, goTo, onBack)
     }
 }

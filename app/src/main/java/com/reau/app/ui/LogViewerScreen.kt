@@ -64,21 +64,45 @@ import kotlinx.coroutines.withContext
  * end of one ([LogFiles.tail], the last [TAIL_BYTES]); back goes from the file to the list, then out.
  */
 @Composable
-fun LogViewerScreen(dir: File?, onBack: () -> Unit, onShare: () -> Unit = {}) {
+fun LogViewerScreen(dir: File?, onBack: () -> Unit, onShare: () -> Unit = {}, onDownload: () -> Unit = {}) {
     var open by remember { mutableStateOf<File?>(null) }
-    val goBack = { if (open != null) open = null else onBack() }
+    var explorer by remember { mutableStateOf(false) }
+    val goBack = {
+        when {
+            open != null -> open = null
+            explorer -> explorer = false
+            else -> onBack()
+        }
+    }
     BackHandler(onBack = goBack)
     AppTheme {
         Column(Modifier.fillMaxSize()) {
             REauTopBar(
                 stringResource(if (open == null) R.string.log_viewer_title else R.string.log_viewer_end_title), goBack, titleTag = "log_viewer_title",
             ) {
+                if (open == null) {
+                    IconButton(onClick = { explorer = !explorer }, modifier = Modifier.size(48.dp).testTag("toggle_diagnostics_explorer")) {
+                        MsIcon(
+                            if (explorer) R.drawable.ic_ms_description else R.drawable.ic_ms_info,
+                            24.dp,
+                            LocalContentColor.current,
+                            description = "Diagnostics explorer",
+                        )
+                    }
+                }
+                IconButton(onClick = onDownload, modifier = Modifier.size(48.dp).testTag("download_logs")) {
+                    MsIcon(R.drawable.ic_ms_folder_managed, 24.dp, LocalContentColor.current, description = "Download logs")
+                }
                 IconButton(onClick = onShare, modifier = Modifier.size(48.dp).testTag("share_logs")) {
                     MsIcon(R.drawable.ic_ms_share, 24.dp, LocalContentColor.current, description = stringResource(R.string.cd_share_logs))
                 }
             }
             val file = open
-            if (file == null) FileList(dir) { open = it } else FileEnd(file)
+            when {
+                file != null -> FileEnd(file)
+                explorer -> DiagnosticsExplorer(dir)
+                else -> FileList(dir) { open = it }
+            }
         }
     }
 }

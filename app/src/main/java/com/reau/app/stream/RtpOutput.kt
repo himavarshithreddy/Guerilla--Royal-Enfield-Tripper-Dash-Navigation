@@ -173,8 +173,16 @@ internal class RtpOutput(
             if (isKey) {
                 keyframes++
                 keyBytesMax = maxOf(keyBytesMax, annexB.size)
-                keyPacketsMax = maxOf(keyPacketsMax, packetsMade - packetsBefore)
-                onKeyframe?.invoke(annexB.size, packetsMade - packetsBefore)
+                val pkts = packetsMade - packetsBefore
+                keyPacketsMax = maxOf(keyPacketsMax, pkts)
+                if (annexB.size >= com.reau.app.data.IncidentCorrelator.config.keyframeBurstBytes) {
+                    com.reau.app.data.IncidentCorrelator.recordEvent(
+                        "stream",
+                        "keyframe_burst",
+                        "bytes=${annexB.size} pkts=$pkts",
+                    )
+                }
+                onKeyframe?.invoke(annexB.size, pkts)
             }
             onFrame?.invoke(annexB.size, packetsMade - packetsBefore, isKey, frameGapNs)
             val now = clockMs()

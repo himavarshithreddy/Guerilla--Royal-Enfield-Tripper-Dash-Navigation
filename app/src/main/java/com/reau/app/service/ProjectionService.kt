@@ -803,11 +803,15 @@ class ProjectionService : Service() {
         return false
     }
 
+    private var rideStartedWallMs = 0L
+
     @Suppress("TooManyFunctions") // one small function per case; splitting them would only scatter the same thing
     private inner class Ports : ProjectionController.Ports {
         override fun prepare(): String? {
             // One ride log per projection, in <external files>/diag, where `adb pull` reaches it.
             RideDiagnostics.start("projection")
+            rideStartedWallMs = System.currentTimeMillis()
+            com.reau.app.data.IncidentCorrelator.startRide(rideStartedWallMs)
             // After the session's own start, so the reader finds it inside the projection it belongs to.
             resumedAttempt.takeIf { it > 0 }?.let {
                 logResume(ProjectionResume.resumedLine(it, ProjectionResume.exemptionNote(batteryExemption())))
@@ -941,10 +945,32 @@ class ProjectionService : Service() {
             com.reau.app.dash.QuietGrace.shared.clear()
             if (taken.end()) ProjectionNotification.clearDashTaken(this@ProjectionService)
             voice.release()
-            RideDiagnostics.log(
-                "projection",
-                ProjectionSummary.current.line(
-                    SystemClock.elapsedRealtime(), marks.count, noImageMs = com.reau.app.dash.ImageGap.clock.totalMs(com.reau.app.util.MonotonicClock.nowMs()),
+            val nowElapsed = SystemClock.elapsedRealtime()
+            val noImage = com.reau.app.dash.ImageGap.clock.totalMs(com.reau.app.util.MonotonicClock.nowMs())
+            val summaryLine = ProjectionSummary.current.line(nowElapsed, marks.count, noImageMs = noImage)
+            RideDiagnostics.log("projection", summaryLine)
+            val snap = ProjectionSummary.current.snapshot(nowElapsed, noImageMs = noImage)
+            com.reau.app.data.RideIndex.recordAsync(
+                RideDiagnostics.logDir(),
+                com.reau.app.data.RideIndex.RideRecord(
+                    rideId = com.reau.app.data.IncidentCorrelator.rideId(),
+                    startedWallMs = rideStartedWallMs,
+                    endedWallMs = System.currentTimeMillis(),
+                    durationMs = snap.durationMs,
+                    streamingMs = snap.streamingMs,
+                    dashDrops = snap.dashDrops,
+                    aaDrops = snap.aaDrops,
+                    dashRetries = snap.dashRetries,
+                    watchdogs = snap.watchdogs,
+                    frames = snap.frames,
+                    noImageMs = snap.noImageMs,
+                    thermalMax = snap.thermalMax,
+                    batteryStart = snap.batteryStart,
+                    batteryEnd = snap.batteryEnd,
+                    powerSaveOn = PowerSaveGuard.powerSaveActive.value,
+                    incidentCount = com.reau.app.data.IncidentCorrelator.rideIncidentCount(),
+                    topCorrelations = com.reau.app.data.IncidentCorrelator.topRideCorrelations(),
+                    summaryLine = summaryLine,
                 ),
             )
             deviceLook = null
@@ -1162,7 +1188,14 @@ class ProjectionService : Service() {
 
     /** A drop of Android Auto's side, for the summary. */
     private fun countDrop(event: ProjectionEvent) {
-        if (isAaDrop(event)) ProjectionSummary.current.aaDropped()
+        if (isAaDrop(event)) {
+            ProjectionSummary.current.aaDropped()
+            com.reau.app.data.IncidentCorrelator.reportIncident(
+                com.reau.app.data.IncidentCorrelator.Type.AA_DROP,
+                com.reau.app.data.IncidentCorrelator.Severity.WARN,
+                "Android Auto link dropped ($event)",
+            )
+        }
     }
 
     /** The dash side went from [before] to [after], for the summary: a drop, a failed try, or nothing to count. */

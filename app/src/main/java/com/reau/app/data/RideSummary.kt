@@ -122,6 +122,37 @@ class RideSummary(private val windowMs: Long = WINDOW_MS) {
         if (!known && type >= 0) unknownManeuvers.merge(type, 1, Int::plus)
     }
 
+    data class Snapshot(
+        val durationMs: Long,
+        val streamingMs: Long,
+        val dashDrops: Int,
+        val aaDrops: Int,
+        val dashRetries: Int,
+        val watchdogs: Int,
+        val frames: Long,
+        val noImageMs: Long,
+        val thermalMax: String,
+        val batteryStart: Int?,
+        val batteryEnd: Int?,
+    )
+
+    fun snapshot(nowMs: Long, noImageMs: Long = 0L): Snapshot = synchronized(lock) {
+        val streamed = streamedMs + if (streamingSince >= 0) nowMs - streamingSince else 0L
+        Snapshot(
+            durationMs = (nowMs - startMs).coerceAtLeast(0L),
+            streamingMs = streamed.coerceAtLeast(0L),
+            dashDrops = dashDrops,
+            aaDrops = aaDrops,
+            dashRetries = dashFailedTries,
+            watchdogs = watchdogs.values.sum(),
+            frames = frames,
+            noImageMs = noImageMs.coerceAtLeast(0L),
+            thermalMax = thermalName(thermalMax),
+            batteryStart = batteryStart,
+            batteryEnd = batteryLast,
+        )
+    }
+
     /** A look at the phone ([DeviceState]). */
     fun device(thermal: Int?, batteryPct: Int?) = synchronized(lock) {
         if (thermal != null) thermalMax = maxOf(thermalMax ?: thermal, thermal)

@@ -104,6 +104,7 @@ private fun debugRows(s: REauSettings, change: (REauSettings) -> Unit, actions: 
     ) + recordingRows(s, change) + listOf<@Composable () -> Unit>(
         { NavRow(stringResource(R.string.action_view_logs), actions.onViewLogs, "view_logs") },
         { ShareRow(actions) },
+        { DownloadRow(actions) },
         { DeleteRow { asking = it } },
         { LogKeepDays(s, change) },
     ) + com.reau.app.devtools.DebugTriggers.rows()
@@ -116,6 +117,15 @@ private fun ShareRow(actions: SettingsActions) {
         RowAction(stringResource(R.string.share_logs_short), "share_logs", R.drawable.ic_ms_share) { actions.onShareLogs(false) },
         RowAction(stringResource(R.string.share_recordings_short), "share_logs_recordings", R.drawable.ic_ms_share) { actions.onShareLogs(true) },
     ), sub = stringResource(R.string.share_sub), tag = "share")
+}
+
+/** Saving the masked logs zip directly to Downloads/Guerilla. */
+@Composable
+private fun DownloadRow(actions: SettingsActions) {
+    ActionsRow("Download logs", listOf(
+        RowAction(stringResource(R.string.share_logs_short), "download_logs", R.drawable.ic_ms_folder_managed) { actions.onDownloadLogs(false) },
+        RowAction(stringResource(R.string.share_recordings_short), "download_logs_recordings", R.drawable.ic_ms_folder_managed) { actions.onDownloadLogs(true) },
+    ), sub = "Save masked zip to Downloads/Guerilla", tag = "download")
 }
 
 /** Deleting the logs, or the logs and the recordings: [ask] opens the confirmation for one or the other. */

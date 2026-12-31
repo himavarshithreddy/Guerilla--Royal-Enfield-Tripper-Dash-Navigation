@@ -4,8 +4,11 @@ package com.reau.app.util
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.os.Environment
+import android.provider.MediaStore
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import com.reau.app.R
@@ -139,10 +142,31 @@ object DiagnosticsExport {
             listOf("" to sourceDir)
         }
         val app = "app ${com.reau.app.BuildConfig.VERSION_NAME} (${com.reau.app.BuildConfig.VERSION_CODE}, ${com.reau.app.BuildConfig.GIT_COMMIT})"
+        writeManifest(sourceDir, app)
         // The paired dash's own Wi-Fi name is hidden wherever it stands, even if it does not start the way a dash's does.
         val dashName = runCatching { com.reau.app.dash.DashPairing.open(context).ssid }.getOrNull().orEmpty()
         val extras = ExportExtras(reportHeader(app), listOf(dashName))
         return export(sources, dir, extras = extras)
+    }
+
+    /** Writes a self-contained manifest into [sourceDir] before zipping so exports can be analyzed standalone. */
+    private fun writeManifest(sourceDir: File, app: String) {
+        runCatching {
+            val manifest = org.json.JSONObject().apply {
+                put("product", "Guerilla")
+                put("app", app)
+                put("exportedAtWallMs", System.currentTimeMillis())
+                put("deviceManufacturer", android.os.Build.MANUFACTURER)
+                put("deviceModel", android.os.Build.MODEL)
+                put("androidRelease", android.os.Build.VERSION.RELEASE)
+                put("androidSdk", android.os.Build.VERSION.SDK_INT)
+                put("clockSync", com.reau.app.data.IncidentCorrelator.clockSyncAnchor())
+                put("onDeviceLayers", "APP, IP_SOCKET, WIFI_FRAMEWORK, DRIVER_SYSTEM")
+                put("externalLayers", "RAW_80211_PCAP (requires root or external adapter), DASH_FIRMWARE_LOGS (not exposed)")
+                put("integrity", "CRC32 per JSONL record in incidents-*.jsonl and rides-index.jsonl")
+            }
+            File(sourceDir, "export-manifest.json").writeText(manifest.toString(2) + "\n", Charsets.UTF_8)
+        }
     }
 
     /** Ajustes' button: the zip written off the main thread, then the share sheet (or a word that there is nothing yet). */
@@ -161,6 +185,54 @@ object DiagnosticsExport {
                 }
             }
         }
+    }
+
+    /** Writes the masked diagnostics zip directly into `Downloads/Guerilla/` via MediaStore (API 29+, no storage permission needed). */
+    fun downloadFrom(activity: Activity, withRecordings: Boolean) {
+        com.reau.app.data.RideDiagnostics.log("ui", "the rider downloaded the logs" + if (withRecordings) " with the recordings" else "")
+        thread(name = "download-logs") {
+            val result = runCatching {
+                val zip = write(activity, withRecordings) ?: return@runCatching null
+                saveToDownloads(activity, zip)
+            }
+            activity.runOnUiThread {
+                when {
+                    result.exceptionOrNull() is NotEnoughSpace ->
+                        Toast.makeText(activity, R.string.share_logs_no_space, Toast.LENGTH_LONG).show()
+                    result.isFailure ->
+                        Toast.makeText(activity, "Download failed: ${result.exceptionOrNull()?.message ?: "error"}", Toast.LENGTH_LONG).show()
+                    result.getOrNull() == null ->
+                        Toast.makeText(activity, R.string.share_logs_none, Toast.LENGTH_SHORT).show()
+                    else ->
+                        Toast.makeText(activity, "Saved to ${result.getOrNull()}", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    internal fun saveToDownloads(context: Context, zip: File): String {
+        val resolver = context.contentResolver
+        val relPath = "${Environment.DIRECTORY_DOWNLOADS}/Guerilla"
+        val values = ContentValues().apply {
+            put(MediaStore.Downloads.DISPLAY_NAME, zip.name)
+            put(MediaStore.Downloads.MIME_TYPE, "application/zip")
+            put(MediaStore.Downloads.RELATIVE_PATH, relPath)
+            put(MediaStore.Downloads.IS_PENDING, 1)
+        }
+        val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+            ?: throw IOException("could not create MediaStore Downloads entry")
+        try {
+            resolver.openOutputStream(uri)?.use { out ->
+                FileInputStream(zip).use { it.copyTo(out) }
+            } ?: throw IOException("could not open Downloads output stream")
+            values.clear()
+            values.put(MediaStore.Downloads.IS_PENDING, 0)
+            resolver.update(uri, values, null, null)
+        } catch (e: Exception) {
+            runCatching { resolver.delete(uri, null, null) }
+            throw e
+        }
+        return "$relPath/${zip.name}"
     }
 
     /** The Android share sheet's intent for [zip], readable by the app the rider picks. */

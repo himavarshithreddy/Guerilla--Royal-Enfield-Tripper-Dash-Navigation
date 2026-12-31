@@ -444,8 +444,8 @@ class REauSettingsTest {
     }
 
     @Test
-    fun `the detailed log is on by default in a debug build, and kept off when saved off`() {
-        assertEquals(com.reau.app.BuildConfig.DEBUG, REauSettings().detailedLog)
+    fun `the detailed log is on by default, and kept off when saved off`() {
+        assertEquals(true, REauSettings().detailedLog)
         assertEquals(true, SettingsStore(KeystoreBackedPrefsTest.FakePrefs()).load().detailedLog)
         val prefs = KeystoreBackedPrefsTest.FakePrefs()
         SettingsStore(prefs).save(REauSettings(detailedLog = false))

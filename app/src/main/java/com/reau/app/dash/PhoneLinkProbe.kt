@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
+import android.os.Build
 import android.os.PowerManager
 
 /**
@@ -25,6 +26,8 @@ class PhoneLinkProbe(context: Context) {
         val own = network?.let { cm.getNetworkCapabilities(it)?.transportInfo as? WifiInfo }
         @Suppress("DEPRECATION")
         val info = own ?: wifi.connectionInfo ?: return@runCatching null
+        val lp = network?.let { cm.getLinkProperties(it) }
+        val std = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) info.wifiStandard.takeIf { it > 0 } else null
         LinkSample(
             rssiDbm = info.rssi.takeIf { it > NO_RSSI },
             txMbps = info.txLinkSpeedMbps.takeIf { it > 0 },
@@ -33,6 +36,9 @@ class PhoneLinkProbe(context: Context) {
             powerSave = power.isPowerSaveMode,
             screenOn = power.isInteractive,
             viaDashNetwork = own != null,
+            wifiStandard = std,
+            mtu = lp?.mtu?.takeIf { it > 0 },
+            iface = lp?.interfaceName?.takeIf { it.isNotBlank() },
         )
     }.getOrNull()
 

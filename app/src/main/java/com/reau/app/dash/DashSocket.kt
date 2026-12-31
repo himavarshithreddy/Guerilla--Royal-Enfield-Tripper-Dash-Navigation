@@ -265,7 +265,9 @@ class DashSocket(
         if (first) {
             // Class name, not just message: some socket exceptions (seen in use) carry a null message, logging an unhelpful bare
             // "null" with no clue which OS error actually fired.
-            com.reau.app.data.RideDiagnostics.warn("dash", "TX send failing (link down?): ${NetworkBlock.describe(e)}")
+            val errDesc = NetworkBlock.describe(e)
+            com.reau.app.data.IncidentCorrelator.recordEvent("dash", "tx_fail", errDesc)
+            com.reau.app.data.RideDiagnostics.warn("dash", "TX send failing (link down?): $errDesc")
         }
         if (crossed != null) {
             RideDiagnostics.warn("dash", "TX link appears down after $crossed failures — suppressing sends, probing every $PROBE_EVERY")
@@ -347,7 +349,9 @@ class DashSocket(
     private fun rtpSendFailed(e: Exception, nowMs: Long) {
         Log.d(TAG, "RTP send failed (link down?): ${e.message}")
         if (rtpFailStreak == 0) {
-            com.reau.app.data.RideDiagnostics.warn("dash", "RTP send failing (link down?): ${NetworkBlock.describe(e)}")
+            val errDesc = NetworkBlock.describe(e)
+            com.reau.app.data.IncidentCorrelator.recordEvent("dash", "rtp_fail", errDesc)
+            com.reau.app.data.RideDiagnostics.warn("dash", "RTP send failing (link down?): $errDesc")
         }
         rtpFailStreak++
         if (!rtpSuppressed && rtpFailStreak >= SUPPRESS_AFTER_STREAK) {
@@ -360,6 +364,9 @@ class DashSocket(
     /** When the last packet came off the socket ([System.nanoTime]), before anything is logged: what the answer to a button is timed from. */
     @Volatile var arrivedNs: Long = 0L
         private set
+
+    // Lightweight RX inter-packet gap tracker for anomaly correlation (zero allocations on normal packets).
+    private var prevRxMs: Long = 0L
 
     // One 64 KB buffer for every receive (it was one per call, and the loop calls at every packet or every
     // RECV_TIMEOUT_MS of silence: 130 to 400 KB/s of garbage). Only the receive loop may call [receiveBlocking].
@@ -383,7 +390,17 @@ class DashSocket(
         rxPacket.setData(rxBuffer, 0, BUF)
         return try {
             rxSocket.receive(rxPacket)
-            arrivedNs = System.nanoTime()
+            val nowNs = System.nanoTime()
+            arrivedNs = nowNs
+            val rxNowMs = nowNs / NS_PER_MS
+            val prev = prevRxMs
+            if (prev != 0L) {
+                val gapMs = rxNowMs - prev
+                if (gapMs >= com.reau.app.data.IncidentCorrelator.config.rxGapAnomalyMs) {
+                    com.reau.app.data.IncidentCorrelator.recordEvent("dash", "rx_jitter", "gap=${gapMs}ms")
+                }
+            }
+            prevRxMs = rxNowMs
             val from = rxPacket.address
             if (from != null && from != dashAddress) {
                 strays.heard(from.hostAddress.orEmpty())?.let { com.reau.app.data.RideDiagnostics.log("dash", it) }

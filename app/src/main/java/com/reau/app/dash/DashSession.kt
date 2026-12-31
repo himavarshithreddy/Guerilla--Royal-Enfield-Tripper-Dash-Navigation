@@ -2002,7 +2002,22 @@ class DashSession(
                     logBlackBox("the RX watchdog fired", silent)
                     logLinkAtFailure()
                     probePanel(silent)
-                    if (silenceIsTheWatchdogs(wifiLostAgoMs)) com.reau.app.data.ProjectionSummary.current.watchdog("dash-rx")
+                    if (silenceIsTheWatchdogs(wifiLostAgoMs)) {
+                        com.reau.app.data.ProjectionSummary.current.watchdog("dash-rx")
+                        com.reau.app.data.IncidentCorrelator.reportIncident(
+                            com.reau.app.data.IncidentCorrelator.Type.DASH_RX_WATCHDOG,
+                            com.reau.app.data.IncidentCorrelator.Severity.ERROR,
+                            "dash silent ${silent}s",
+                            LinkReport.describe(linkProbe(linkNetwork)),
+                        )
+                    } else {
+                        com.reau.app.data.IncidentCorrelator.reportIncident(
+                            com.reau.app.data.IncidentCorrelator.Type.WIFI_LINK_LOST,
+                            com.reau.app.data.IncidentCorrelator.Severity.WARN,
+                            "dash silent ${silent}s after Wi-Fi lost",
+                            LinkReport.describe(linkProbe(linkNetwork)),
+                        )
+                    }
                     noteSilentEnd(silent, dashSpoke = true, mine)
                     // The wait for a quiet dash to restart itself begins only if this failure is the one that ends the session (fail).
                     val quietLastRx = lastRxMs.takeIf { quietNow() && silenceIsTheWatchdogs(wifiLostAgoMs) }
@@ -2038,6 +2053,12 @@ class DashSession(
                     com.reau.app.data.RideDiagnostics.error("error", "first-ack watchdog: no decode ack after ${waited}s → link likely dead")
                     logLinkAtFailure()
                     com.reau.app.data.ProjectionSummary.current.watchdog("dash-first-ack")
+                    com.reau.app.data.IncidentCorrelator.reportIncident(
+                        com.reau.app.data.IncidentCorrelator.Type.DASH_FIRST_ACK_WATCHDOG,
+                        com.reau.app.data.IncidentCorrelator.Severity.ERROR,
+                        "no decode ack after ${waited}s",
+                        LinkReport.describe(linkProbe(linkNetwork)),
+                    )
                     fail("Dash never showed the video — check the WiFi link", mine)
                     break
                 }
@@ -2067,6 +2088,12 @@ class DashSession(
         com.reau.app.data.RideDiagnostics.error("error", line)
         logLinkAtFailure()
         com.reau.app.data.ProjectionSummary.current.watchdog("dash-rtp")
+        com.reau.app.data.IncidentCorrelator.reportIncident(
+            com.reau.app.data.IncidentCorrelator.Type.RTP_STALL,
+            com.reau.app.data.IncidentCorrelator.Severity.ERROR,
+            line,
+            LinkReport.describe(linkProbe(linkNetwork)),
+        )
         fail(RtpStall.FAILURE, mine)
         return true
     }
@@ -2081,6 +2108,9 @@ class DashSession(
         if (_state.value != DashState.STREAMING || tick % LinkReport.SAMPLE_EVERY_TICKS != 0) return
         val sample = linkProbe(linkNetwork)
         linkHistory.add(sample)
+        if (sample?.rssiDbm != null && sample.rssiDbm < -70) {
+            com.reau.app.data.IncidentCorrelator.recordEvent("link", "rssi_low", "${sample.rssiDbm}dBm")
+        }
         if (!linkBaselineLogged || tick % LinkReport.LOG_EVERY_TICKS == 0) {
             linkBaselineLogged = true
             com.reau.app.data.RideDiagnostics.log("link", "${LinkReport.describe(sample)} | ${LinkReport.trend(linkHistory.snapshot())}")
@@ -2168,6 +2198,7 @@ class DashSession(
                 // The gate first, then the line and the failure count: nothing of the video that follows may reach a dash that is not answering.
                 runCatching { onVideoHold?.invoke() }
                 socket?.rtpStall?.sent()
+                com.reau.app.data.IncidentCorrelator.recordEvent("dash", "silent_2s", "silent=${look.ms}ms")
                 com.reau.app.data.RideDiagnostics.warn("session", SilenceHold.pausedLine(look.ms, networkUp(linkNetwork)))
             }
             SilenceHold.Step.RESUME -> {

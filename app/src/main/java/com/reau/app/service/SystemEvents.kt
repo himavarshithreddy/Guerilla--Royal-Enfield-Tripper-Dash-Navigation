@@ -78,9 +78,18 @@ object SystemEvents {
                 // Android Auto closes its sessions at every change of the USB: the receiver is told, to say it and to dial again at once.
                 if (changesTheUsb(intent.action.orEmpty(), initialSticky = isInitialStickyBroadcast) { plugged(app) }) UsbSessionEnd.shared.changed()
                 when (val action = intent.action.orEmpty()) {
-                    PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED -> log(toggles.doze(dozing))
-                    PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> log(toggles.saver(saver))
-                    Intent.ACTION_BATTERY_LOW -> battery.low(batteryLevel(app), saverLevel(app))?.let(::log)
+                    PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED -> {
+                        com.reau.app.data.IncidentCorrelator.recordEvent("system", if (dozing == true) "doze_on" else "doze_off")
+                        log(toggles.doze(dozing))
+                    }
+                    PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> {
+                        com.reau.app.data.IncidentCorrelator.recordEvent("system", if (saver == true) "power_save_on" else "power_save_off")
+                        log(toggles.saver(saver))
+                    }
+                    Intent.ACTION_BATTERY_LOW -> {
+                        com.reau.app.data.IncidentCorrelator.recordEvent("system", "battery_low")
+                        battery.low(batteryLevel(app), saverLevel(app))?.let(::log)
+                    }
                     Intent.ACTION_BATTERY_OKAY -> log(battery.okay())
                     WifiManager.WIFI_STATE_CHANGED_ACTION -> {
                         val radio = intent.getIntExtra(WifiManager.EXTRA_WIFI_STATE, -1)
@@ -92,6 +101,8 @@ object SystemEvents {
                     WifiManager.NETWORK_STATE_CHANGED_ACTION -> networkStateLine(intent, networkState)?.let(::log)
                     USB_STATE -> log(usbLine(intent.extras?.keySet().orEmpty().associateWith { intent.extras?.getBoolean(it) == true }))
                     else -> {
+                        if (action == Intent.ACTION_SCREEN_OFF) com.reau.app.data.IncidentCorrelator.recordEvent("system", "screen_off")
+                        if (action == Intent.ACTION_SCREEN_ON) com.reau.app.data.IncidentCorrelator.recordEvent("system", "screen_on")
                         if (action == Intent.ACTION_POWER_CONNECTED) battery.charger()
                         // The USB power going out near a quiet dash's last datagram is the ignition, not a hung dash (QuietGrace).
                         if (action == Intent.ACTION_POWER_DISCONNECTED) QuietGrace.shared.powerLost()
@@ -199,12 +210,29 @@ object SystemEvents {
             connectivity.registerNetworkCallback(request, object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) = log(networks.available(network.hashCode()))
 
-                override fun onLosing(network: Network, maxMsToLive: Int) = log(networks.losing(network.hashCode(), maxMsToLive))
+                override fun onLosing(network: Network, maxMsToLive: Int) {
+                    com.reau.app.data.IncidentCorrelator.recordEvent("wifi", "network_losing", "ttl=${maxMsToLive}ms")
+                    log(networks.losing(network.hashCode(), maxMsToLive))
+                }
 
                 override fun onLost(network: Network) {
+                    com.reau.app.data.IncidentCorrelator.recordEvent("wifi", "network_lost")
                     log(networks.lost(network.hashCode()))
                     // The watches over the dash's Wi-Fi wait a moment after this: the phone is about to join another one (PhoneLeftNetwork).
                     PhoneLeftNetwork.shared.left()
+                }
+
+                override fun onBlockedStatusChanged(network: Network, blocked: Boolean) {
+                    if (blocked) {
+                        com.reau.app.data.IncidentCorrelator.recordEvent("wifi", "network_blocked")
+                        log("wifi network blocked by system")
+                    }
+                }
+
+                override fun onLinkPropertiesChanged(network: Network, linkProperties: android.net.LinkProperties) {
+                    val iface = linkProperties.interfaceName ?: "?"
+                    val mtu = linkProperties.mtu
+                    if (mtu > 0) log("wifi link properties: iface=$iface mtu=$mtu")
                 }
 
                 override fun onUnavailable() = log(WifiEvents.Networks.UNAVAILABLE)
@@ -224,6 +252,8 @@ object SystemEvents {
         // The joins that begin and never reach the handshake: the second evidence of a hung dash (StuckDashWatch).
         JoinTries.shared.state(state?.name)
         val error = intent.getIntExtra(WifiManager.EXTRA_SUPPLICANT_ERROR, 0)
+        if (state?.name == "DISCONNECTED") com.reau.app.data.IncidentCorrelator.recordEvent("wifi", "supplicant_disconnected")
+        if (error != 0) com.reau.app.data.IncidentCorrelator.recordEvent("wifi", "supplicant_error", "code=$error")
         // How long each step of a join took, written once when the join ends (the flight recorder's tag, to read next to what came before a silence).
         join.state(state?.name, error, SystemClock.elapsedRealtime())?.let { RideDiagnostics.log(com.reau.app.dash.BlackBoxReport.TAG, it) }
         return supplicant.line(state?.name, error)

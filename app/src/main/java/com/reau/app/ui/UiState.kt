@@ -121,6 +121,8 @@ class SettingsActions(
     val onPickCardImage: () -> Unit = {},
     /** Share the logs (with the recordings when true). */
     val onShareLogs: (withRecordings: Boolean) -> Unit = {},
+    /** Save the masked logs zip directly to Downloads/Guerilla (with recordings when true). */
+    val onDownloadLogs: (withRecordings: Boolean) -> Unit = {},
     /** The language of the app's texts, chosen on the settings (the screens are redrawn in it). */
     val onLanguage: (AppLanguage) -> Unit = {},
     /** "Ver o registro": the logs, inside the app. */
